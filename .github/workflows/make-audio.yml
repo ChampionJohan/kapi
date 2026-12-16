@@ -1,0 +1,35 @@
+name: Make audio (AI voice)
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        description: "Line list to read"
+        default: "audio-tools/samples.json"
+      out:
+        description: "Output folder"
+        default: "audio/samples"
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Get Supertonic 3
+        run: |
+          git clone --depth 1 https://github.com/supertone-oss-archive/supertonic.git /tmp/supertonic
+          pip install -q huggingface_hub -r /tmp/supertonic/py/requirements.txt
+          hf download supertone-oss-archive/supertonic-3 --revision aafc6e32416a594460b32413efc49d7fe4ce6d46 --local-dir /tmp/supertonic/assets
+          sudo apt-get install -y -qq ffmpeg
+      - name: Make mp3 files
+        run: python audio-tools/make_audio.py /tmp/supertonic/py "${{ inputs.list }}" "${{ inputs.out }}"
+      - name: Save to repo
+        run: |
+          git config user.name "kapi-audio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.out }}"
+          git commit -m "Add AI voice audio (${{ inputs.out }})" || echo "nothing new"
+          git push
