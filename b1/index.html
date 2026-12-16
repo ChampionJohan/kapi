@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카피 한글 · 처음 이야기</title>
+<meta name="description" content="카피와 함께 읽는 성경 동화 한글 1권 「처음 이야기」 앱. 이야기 듣기, 모음 소리와 쓰기, 낱말 놀이.">
+<meta name="theme-color" content="#e07b39">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e4,#1f1712);--card:light-dark(#fffaf1,#2c221b);--ink:light-dark(#3b2a1f,#f6ead8);--soft:light-dark(#7a6252,#c9b39d);--acc:#e07b39;--sky:light-dark(#3f8fc9,#6fb3e6);--line:light-dark(#ead9c0,#45372c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--card);box-shadow:0 0 0 1.5px var(--line) inset}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.go{background:var(--acc);color:#fff;box-shadow:none;font-weight:700}
+a{color:var(--sky)}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--acc);color:#fff}
+header img{width:44px;height:44px;border-radius:50%;background:#fff3}
+header h1{font-size:24px;flex:1}
+header button{background:#fff2;color:#fff;box-shadow:none;min-height:40px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.demo{font-size:13px;color:var(--soft);margin:0 0 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px;display:block}
+.hero h2{font-size:34px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.day{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;text-align:start;border-radius:18px}
+.day img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.day span{padding:8px 12px 2px;font-family:Jua,sans-serif;font-size:19px}
+.day small{padding:0 12px 10px;color:var(--soft)}
+.day.lock img{filter:grayscale(.8) brightness(.8)}
+.day .done{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel{background:var(--card);border-radius:20px;padding:16px;margin:16px 0;box-shadow:0 0 0 1.5px var(--line) inset}
+.video{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(160deg,#20314a,#3f8fc9);color:#fff;display:grid;place-items:center;text-align:center;padding:16px;font-size:14px}
+.video b{display:block;font-family:Jua,sans-serif;font-size:26px;font-weight:400}
+.lines p{margin:0;padding:10px 12px;border-radius:12px;cursor:pointer}
+.lines p:hover{background:light-dark(#f6e7d0,#3a2d24)}
+.lines p.on{background:var(--acc);color:#fff}
+.lines .en{display:block;font-size:14px;color:var(--soft)}
+.lines p.on .en{color:#fff}
+.hide-en .en{display:none}
+.vowel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.vowel svg{width:100%;max-width:260px;aspect-ratio:1;background:var(--card);border-radius:20px;box-shadow:0 0 0 1.5px var(--line) inset}
+.vowel .big{font-size:96px;color:var(--acc)}
+.st{fill:none;stroke:var(--acc);stroke-width:11;stroke-linecap:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.draw .st{animation:dr .9s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.num{font:700 9px "Noto Sans KR";fill:#fff}
+.dot{fill:var(--sky)}
+.guide{fill:none;stroke:var(--line);stroke-width:11;stroke-linecap:round}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.words button{display:flex;flex-direction:column;align-items:center;padding:14px 6px;border-radius:18px}
+.words b{font-family:Jua,sans-serif;font-size:28px;font-weight:400}
+.words small{color:var(--soft);font-size:13px}
+.k1{color:var(--acc)}
+.together{background:light-dark(#e7f1fa,#1d2c3a);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.together img{width:52px;height:52px;flex:none}
+.lockbox{text-align:center;max-width:420px;margin:24px auto}
+.lockbox input{width:100%;font-size:20px;text-align:center;letter-spacing:.06em;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin:12px 0}
+.msg{min-height:1.6em;color:var(--acc);font-weight:700}
+.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.quiz .opts button{font-family:Jua,sans-serif;font-size:26px;padding:16px 4px}
+.ok{background:#4caf50!important;color:#fff}.no{background:#d9534f!important;color:#fff}
+.stars{font-size:22px;color:var(--acc)}
+.cast{display:flex;gap:6px;flex-wrap:wrap}.cast img{width:40px;height:40px}
+.video.yt{padding:0;background:#000;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.install{background:light-dark(#fff1df,#33261c);border-radius:18px;padding:12px 16px;margin:16px 0;font-size:15px}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--soft)}
+nav.bot{display:flex;gap:8px;justify-content:space-between;margin-top:20px}
+@media(min-width:700px){.hero{grid-template-columns:1.2fr 1fr;align-items:center}}
+@media(prefers-reduced-motion:reduce){.draw .st{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/kapi.webp" alt="카피">
+  <h1>카피 한글</h1>
+  <button id="homeBtn" type="button">처음으로</button>
+</header>
+<main id="app"><p>불러오는 중…</p></main>
+<footer>이 앱의 낭독은 AI 음성(Supertonic 3)으로 만들었어요 · Narrated with an AI voice.<br>성경: 개역한글 · KJV. © 카피와 친구들 (Kapi &amp; Friends)</footer>
+<script>
+{
+const CODE_HASH = "cff35a8c9801e64990cbcd71ca379f9c63ed83099eaf8a50f3cadbf359b25cec";
+const AUD = "../audio/b1/";
+/* 유튜브 영상 ID (일부 공개). 비어 있으면 "영상 준비 중"으로 보여요. */
+const VIDEOS = {p04:"",p05:"",p07:"",p08:"",p10:"",p11:"",p13:"",p14:"",p16:"",p17:"",p19:"",p20:"",p23:"",p24:"",p27:""};
+const WID = {"빛":"bit","이":"i","기도":"gido","하늘":"haneul","아기":"agi","아빠":"appa","나무":"namu","풀":"pul","우유":"uyu","머리":"meori","엄마":"eomma","거북이":"geobugi","고래":"gorae","오리":"ori","소":"so","늑대":"neukdae","그림":"geurim","크다":"keuda"};
+const DAYS = [
+ {p:4,t:"이야기 속으로",en:"Into the Story",free:true,img:"art4",cast:["kapi","philemon","rami","jjinny","hugwing","bruno","roco"],
+  lines:[["카피와 친구들이 커다란 성경책을 펼쳤어요.","Kapi and friends opened a big Bible."],["책 속에서 반짝반짝 빛이 흘러나왔어요.","Sparkling light came out of the book."],["카피가 말했어요. “맨 처음 이야기로 가 보자!”","Kapi said, “Let's go to the very first story!”"]],
+  tip:"책을 펼치고 “맨 처음 이야기로 가 보자!” 하고 같이 외쳐 보세요."},
+ {p:5,t:"첫째 날 · 빛",en:"Day 1 · Light",free:true,img:"art5",v:7,cast:["kapi","philemon"],
+  lines:[["맨 처음, 세상은 깜깜했어요.","In the very beginning, the world was dark."],["아무것도 보이지 않았어요.","Nothing could be seen."],["필레몬이 속삭였어요. “쉿, 하나님이 말씀하실 거야.”","Philemon whispered, “Shh, God is about to speak.”"],["하나님이 “빛이 있어라!” 하시자 빛이 생겼어요.","God said, “Let there be light!” and there was light."],["하나님은 빛을 낮, 어둠을 밤이라고 부르셨어요.","God called the light day and the dark night."],["첫째 날이에요.","That was the first day."]],
+  tip:"불을 껐다가 “빛이 있어라!” 하며 켜 보세요. 아이가 “이” 하고 따라 해요."},
+ {p:8,t:"둘째 날 · 하늘",en:"Day 2 · Sky",img:"art8",v:10,cast:["hugwing","kapi"],
+  lines:[["하나님은 물을 위아래로 나누시고 하늘을 만드셨어요.","God divided the waters above and below and made the sky."],["파란 하늘이 활짝 열렸어요.","The blue sky opened wide."],["허그윙이 하늘을 날며 외쳤어요. “와, 하늘이 정말 넓어요!”","Hugwing flew through the sky and shouted, “Wow, the sky is so wide!”"],["둘째 날이에요.","That was the second day."]],
+  tip:"창밖 하늘을 보며 “하늘”, “아빠”를 함께 말해 보세요."},
+ {p:11,t:"셋째 날 · 땅과 나무",en:"Day 3 · Land and Trees",img:"art11",v:13,cast:["kapi","bruno","rami"],
+  lines:[["하나님이 물을 한곳에 모으시자 마른 땅이 나타났어요.","God gathered the waters, and dry land appeared."],["하나님은 마른 땅을 땅, 모인 물을 바다라고 부르셨어요.","God called the dry ground land and the waters sea."],["땅에서 풀과 나무와 꽃이 자라났어요.","Grass, trees and flowers grew from the land."],["라미가 말했어요. “나무에 열매가 주렁주렁!”","Rami said, “The trees are full of fruit!”"],["셋째 날이에요.","That was the third day."]],
+  tip:"집 안 화분이나 길가 나무를 찾아 “나무”, “풀”을 말해 보세요."},
+ {p:14,t:"넷째 날 · 해와 달과 별",en:"Day 4 · Sun, Moon and Stars",img:"art14",v:16,cast:["kapi","jjinny"],
+  lines:[["하나님이 하늘에 해와 달과 별을 만드셨어요.","God made the sun, the moon and the stars in the sky."],["해는 낮을 밝히고, 달과 별은 밤을 비추어요.","The sun lights the day, and the moon and stars shine at night."],["카피가 밤하늘의 별을 세었어요. “하나, 둘, 셋… 너무 많아요!”","Kapi counted the stars in the night sky. “One, two, three... there are too many!”"],["넷째 날이에요.","That was the fourth day."]],
+  tip:"밤하늘 별을 같이 세고 “엄마”, “머리”를 손으로 짚어 보세요."},
+ {p:17,t:"다섯째 날 · 물고기와 새",en:"Day 5 · Fish and Birds",img:"art17",v:19,cast:["roco","kapi","hugwing","philemon"],
+  lines:[["하나님이 바다에 물고기를 만드셨어요.","God made fish in the sea."],["큰 고래도, 작은 물고기도 헤엄쳤어요.","Big whales and little fish swam about."],["하늘에는 새들이 날아다녔어요.","Birds flew across the sky."],["허그윙과 필레몬도 새들과 함께 날았어요.","Hugwing and Philemon flew with the birds."],["다섯째 날이에요.","That was the fifth day."]],
+  tip:"아빠는 고래 흉내, 엄마는 오리 흉내. 아이가 낱말을 맞혀요."},
+ {p:20,t:"여섯째 날 · 동물과 사람",en:"Day 6 · Animals and People",img:"art20",v:23,cast:["bruno","roco"],
+  lines:[["하나님이 땅에 동물들을 만드셨어요.","God made the animals on the land."],["사자, 기린, 코끼리, 토끼, 늑대도 있었어요.","There were lions, giraffes, elephants, rabbits and wolves."],["브루노가 웃었어요. “친구들이 많아졌어!”","Bruno smiled. “We have so many friends now!”"],["마지막으로 하나님은 하나님의 모습대로 사람을 만드셨어요.","Last of all, God made people in His own image."],["하나님은 사람을 사랑하시고 복을 주셨어요.","God loved them and blessed them."],["하나님이 만드신 모든 것을 보시니 참 좋았어요.","God looked at all He had made, and it was very good."],["여섯째 날이에요.","That was the sixth day."]],
+  tip:"서로 “하나님이 만드신 너는 참 좋아!” 하고 말해 주세요."},
+ {p:24,t:"일곱째 날 · 쉼",en:"Day 7 · Rest",img:"art24",cast:["kapi","jjinny","bruno"],
+  lines:[["일곱째 날, 하나님은 모든 일을 마치고 쉬셨어요.","On the seventh day, God finished His work and rested."],["하나님은 이날에 복을 주셨어요.","God blessed that day."],["카피와 친구들도 함께 쉬며 기도했어요. “하나님, 세상을 만들어 주셔서 고마워요!”","Kapi and friends rested too, and prayed. “Thank you, God, for making the world!”"],["친구들은 다시 책 밖으로 나왔어요.","The friends came back out of the book."],["필레몬이 말했어요. “다음에는 에덴동산으로 가 보자!”","Philemon said, “Next time, let's go to the Garden of Eden!”"]],
+  tip:"함께 누워 쉬며 감사 기도를 한 줄씩 해 보세요."}
+];
+const VOWELS = [
+ {p:7,v:"ㅣ",s:"이",r:"i",free:true,how:"위에서 아래로 한 번에 내려 써요.",paths:["M50 14 V86"],
+  w:[["빛","bit","light",[0]],["이","i","teeth",[0]],["기도","gi-do","prayer",[0]]]},
+ {p:10,v:"ㅏ",s:"아",r:"a",how:"① 아래로 길게, ② 오른쪽으로 짧게 써요.",paths:["M42 12 V88","M42 50 H72"],
+  w:[["하늘","ha-neul","sky",[0]],["아기","a-gi","baby",[0]],["아빠","a-ppa","dad",[0,1]]]},
+ {p:13,v:"ㅜ",s:"우",r:"u",how:"① 오른쪽으로 길게, ② 아래로 짧게 써요.",paths:["M14 40 H86","M50 40 V82"],
+  w:[["나무","na-mu","tree",[1]],["풀","pul","grass",[0]],["우유","u-yu","milk",[0,1]]]},
+ {p:16,v:"ㅓ",s:"어",r:"eo",how:"① 오른쪽으로 짧게, ② 아래로 길게 써요.",paths:["M28 50 H58","M58 12 V88"],
+  w:[["머리","meo-ri","head",[0]],["엄마","eom-ma","mom",[0]],["거북이","geo-bu-gi","turtle",[0]]]},
+ {p:19,v:"ㅗ",s:"오",r:"o",how:"① 아래로 짧게, ② 오른쪽으로 길게 써요.",paths:["M50 22 V58","M14 58 H86"],
+  w:[["고래","go-rae","whale",[0]],["오리","o-ri","duck",[0]],["소","so","cow",[0]]]},
+ {p:23,v:"ㅡ",s:"으",r:"eu",how:"왼쪽에서 오른쪽으로 한 번에 써요.",paths:["M14 50 H86"],
+  w:[["늑대","neuk-dae","wolf",[0]],["그림","geu-rim","picture",[0]],["크다","keu-da","big",[0]]]}
+];
+const ALLW = VOWELS.flatMap(x=>x.w.map(w=>({k:w[0],r:w[1],e:w[2],p:x.p})));
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem("kapi.b1."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("kapi.b1."+k,JSON.stringify(v))}catch(e){}}};
+let unlocked = store.get("ok",false)===CODE_HASH;
+let showEn = store.get("en",true);
+const done = new Set(store.get("done",[]));
+const markDone = p => {done.add(p);store.set("done",[...done])};
+
+/* AI 음성(mp3) 재생 */
+const pad = n => String(n).padStart(2,"0");
+const player = new Audio(); player.preload = "auto";
+let playToken = 0;
+function stopAudio(){playToken++;try{player.pause()}catch(e){}}
+function playIds(ids,onstep,onend){
+  const token=++playToken; let i=0;
+  const next=()=>{
+    if(token!==playToken)return;
+    if(i>=ids.length){onend&&onend();return}
+    const k=i++; onstep&&onstep(k);
+    player.onended=()=>setTimeout(next,350);
+    player.onerror=()=>setTimeout(next,350);
+    player.src=AUD+ids[k]+".mp3";
+    const pr=player.play(); if(pr&&pr.catch)pr.catch(()=>{if(token===playToken){onend&&onend()}});
+  };
+  next();
+}
+const play = (id,onend) => playIds([id],null,onend);
+function videoBox(key,label){
+  const id=VIDEOS[key];
+  if(id) return `<div class="video yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1" title="${esc(label)} 영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  return `<div class="video"><div><b>▶ ${esc(label)} 영상</b>영상은 곧 열려요. 지금은 아래에서 AI 낭독을 들어 보세요.</div></div>`;
+}
+async function sha256(t){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function lockView(target){
+  return `<div class="lockbox panel">
+    <img src="img/kapi.webp" alt="" width="96" height="96">
+    <h2>책 번호를 넣어 주세요</h2>
+    <p>책 맨 앞 속표지에 있는 번호를 한 번만 넣으면 1권 전체가 열려요.</p>
+    <form id="codeForm"><label for="code" class="demo">책 번호</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" placeholder="KAPI-B1-0000" inputmode="text">
+    <button class="go" type="submit">열기</button></form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <p class="demo">시작 이야기와 첫째 날은 번호 없이 볼 수 있어요.</p>
+  </div>`;
+}
+function bindLock(after){
+  const f=document.getElementById("codeForm");if(!f)return;
+  f.addEventListener("submit",async e=>{e.preventDefault();
+    const msg=document.getElementById("msg");
+    let v=document.getElementById("code").value.toUpperCase().replace(/[\s\u2010-\u2015_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+    if(/^KAPI-?B1-?[A-Z0-9]{4}$/.test(v)) v=v.replace(/^KAPI-?B1-?/,"KAPI-B1-");
+    else if(/^[A-Z0-9]{4}$/.test(v)) v="KAPI-B1-"+v;
+    try{
+      if(await sha256(v)===CODE_HASH){unlocked=true;store.set("ok",CODE_HASH);after()}
+      else msg.textContent="번호가 맞지 않아요. 책 맨 앞 번호를 다시 확인해 주세요.";
+    }catch(err){msg.textContent="이 브라우저에서는 번호 확인이 안 돼요. 다른 브라우저로 열어 주세요."}
+  });
+}
+const canOpen = item => unlocked || item.free;
+
+function home(){
+  const next = DAYS.find(d=>!done.has(d.p))||DAYS[0];
+  app.innerHTML = `
+  <div class="install" id="inst" hidden></div>
+  <section class="hero">
+    <img src="img/${next.img}.webp" alt="${esc(next.t)} 그림">
+    <div>
+      <h2>처음 이야기</h2>
+      <p>카피와 친구들과 7일 동안 천지창조 이야기를 듣고, 모음 6개를 배워요.</p>
+      <div class="row"><button class="go" data-go="p${next.p}">${done.size?"이어 듣기":"시작하기"}: ${esc(next.t)}</button>
+      <button data-go="quiz">낱말 놀이</button></div>
+      <p class="demo">${unlocked?"1권이 모두 열렸어요.":"시작 이야기와 첫째 날은 맛보기로 열려 있어요."} · 들은 날 ${done.size}/8</p>
+    </div>
+  </section>
+  <h3>이야기</h3>
+  <div class="days">${DAYS.map(d=>`<button class="day ${canOpen(d)?"":"lock"}" data-go="p${d.p}">
+    <img src="img/${d.img}.webp" alt="" loading="lazy"><span>${esc(d.t)}</span>
+    <small>${done.has(d.p)?'<b class="done">들었어요 ✓</b>':canOpen(d)?"책 "+d.p+"쪽":"🔒 책 번호 필요"}</small></button>`).join("")}</div>
+  <h3 style="margin-top:20px">소리와 쓰기</h3>
+  <div class="words">${VOWELS.map(x=>`<button data-go="p${x.p}"><b>${x.v}</b><small>${x.s} [${x.r}] · ${x.p}쪽${canOpen(x)?"":" 🔒"}</small></button>`).join("")}</div>
+  <div class="row" style="margin-top:16px"><button data-go="p27">모두 듣기 (27쪽)</button>${unlocked?"":'<button data-go="unlock">책 번호 넣기</button>'}</div>`;
+}
+
+function story(d){
+  if(!canOpen(d)){app.innerHTML=lockView();bindLock(()=>route());return}
+  const i=DAYS.indexOf(d), prev=DAYS[i-1], nx=DAYS[i+1];
+  const vow = VOWELS.find(x=>x.p===d.v);
+  app.innerHTML = `
+  <h2>${esc(d.t)}</h2><p class="demo">${esc(d.en)} · 책 ${d.p}쪽</p>
+  ${videoBox("p"+pad(d.p),d.t)}
+  <div class="panel">
+    <div class="row"><button class="go" id="playAll">▶ 전체 듣기</button><button id="stop">멈춤</button>
+    <button id="enBtn" aria-pressed="${showEn}">영어 ${showEn?"끄기":"켜기"}</button></div>
+    <div class="lines ${showEn?"":"hide-en"}" id="lines">${d.lines.map((l,j)=>`<p data-i="${j}">${esc(l[0])}<span class="en">${esc(l[1])}</span></p>`).join("")}</div>
+    <p class="demo">문장을 누르면 그 문장만 읽어요.</p>
+  </div>
+  <div class="together"><img src="img/bruno.webp" alt=""><div><b>아빠·엄마와 함께</b><br>${esc(d.tip)}</div></div>
+  <div class="cast" style="margin-top:12px" aria-label="나오는 친구들">${d.cast.map(c=>`<img src="img/${c}.webp" alt="${c}">`).join("")}</div>
+  <nav class="bot">${prev?`<button data-go="p${prev.p}">← ${esc(prev.t)}</button>`:"<span></span>"}
+  ${vow?`<button class="go" data-go="p${vow.p}">오늘의 글자 ${vow.v} →</button>`:nx?`<button class="go" data-go="p${nx.p}">${esc(nx.t)} →</button>`:`<button class="go" data-go="p27">모두 듣기 →</button>`}</nav>`;
+  const ps=[...document.querySelectorAll("#lines p")];
+  const on=j=>ps.forEach((p,k)=>p.classList.toggle("on",k===j));
+  const ids=d.lines.map((l,j)=>`p${pad(d.p)}_${j+1}`);
+  document.getElementById("playAll").onclick=()=>playIds(ids,j=>{on(j);ps[j].scrollIntoView({block:"nearest",behavior:"smooth"})},()=>{on(-1);markDone(d.p)});
+  document.getElementById("stop").onclick=()=>{stopAudio();on(-1)};
+  document.getElementById("enBtn").onclick=()=>{stopAudio();showEn=!showEn;store.set("en",showEn);story(d)};
+  ps.forEach((p,j)=>p.onclick=()=>{on(j);play(ids[j],()=>on(-1))});
+}
+
+function strokeSvg(x){
+  const pts=x.paths.map(p=>{const m=p.match(/M(\d+) (\d+)/);return[+m[1],+m[2]]});
+  return `<svg viewBox="0 0 100 100" id="svg" role="img" aria-label="${x.v} 쓰는 순서">
+  ${x.paths.map(p=>`<path class="guide" d="${p}"/>`).join("")}
+  ${x.paths.map((p,i)=>`<path class="st" d="${p}" style="--l:100;animation-delay:${i*1}s"/>`).join("")}
+  ${pts.map((q,i)=>`<circle class="dot" cx="${q[0]}" cy="${q[1]}" r="6"/><text class="num" x="${q[0]}" y="${q[1]+3}" text-anchor="middle">${i+1}</text>`).join("")}
+  </svg>`;
+}
+function wordHtml(w){
+  const ch=[...w[0]];
+  return `<b>${ch.map((c,i)=>w[3].includes(i)?`<span class="k1">${c}</span>`:c).join("")}</b><small>${w[1]} · ${w[2]}</small>`;
+}
+function sound(x){
+  if(!canOpen(x)){app.innerHTML=lockView();bindLock(()=>route());return}
+  const d=DAYS.find(z=>z.v===x.p), nx=DAYS[DAYS.indexOf(d)+1];
+  app.innerHTML = `
+  <h2>오늘의 글자 · ${x.v}</h2><p class="demo">Writing Practice · ${x.r} · 책 ${x.p}쪽</p>
+  ${videoBox("p"+pad(x.p),"글자 "+x.v)}
+  <div class="vowel"><div>${strokeSvg(x)}</div>
+   <div><div class="big">${x.v} <span style="color:var(--ink)">${x.s}</span></div><p>[${x.r}] ${esc(x.how)}</p>
+   <div class="row"><button class="go" id="snd">▶ 소리 듣기</button><button id="drw">▶ 획순 듣기</button></div></div></div>
+  <div class="panel"><h3>낱말 읽기</h3><p class="demo">누르면 소리가 나요. 주황색 글자에 ${x.v}가 들어 있어요.</p>
+   <div class="words">${x.w.map((w,i)=>`<button data-w="${i}">${wordHtml(w)}</button>`).join("")}</div></div>
+  <nav class="bot"><button data-go="p${d.p}">← ${esc(d.t)}</button>${nx?`<button class="go" data-go="p${nx.p}">${esc(nx.t)} →</button>`:""}</nav>`;
+  const svg=document.getElementById("svg");
+  const draw=()=>{svg.classList.remove("draw");void svg.getBoundingClientRect();svg.classList.add("draw")};
+  draw();
+  const P="p"+pad(x.p);
+  document.getElementById("drw").onclick=()=>{draw();play(P+"_stroke")};
+  document.getElementById("snd").onclick=()=>playIds([P+"_intro",P+"_sound"]);
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>play("w_"+WID[x.w[+b.dataset.w][0]]));
+}
+
+function review(){
+  if(!unlocked){app.innerHTML=lockView();bindLock(()=>route());return}
+  app.innerHTML = `<h2>모두 듣기</h2><p class="demo">Review · 책 27쪽</p>
+  ${videoBox("p27","모두 듣기")}
+  <div class="row" style="margin:12px 0"><button class="go" id="all27">▶ 전체 듣기</button></div>
+  <div class="words">${VOWELS.map(x=>`<button data-s="p${pad(x.p)}_sound"><b>${x.v}</b><small>${x.s} [${x.r}]</small></button>`).join("")}</div>
+  <div class="panel"><h3>외워요 · Memory Verse</h3><p class="big" style="font-size:26px">태초에 하나님이 천지를 창조하시니라</p>
+  <p class="demo">In the beginning God created the heaven and the earth. · 창세기 1:1 (개역한글 · KJV)</p>
+  <button class="go" id="verse">▶ 구절 듣기</button></div>
+  <div class="row"><button class="go" data-go="quiz">낱말 놀이 하러 가기</button></div>`;
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>play(b.dataset.s));
+  document.getElementById("verse").onclick=()=>play("p27_2");
+  document.getElementById("all27").onclick=()=>playIds(["p27_1","p27_2","p27_3"]);
+}
+
+let q={n:0,score:0,cur:null};
+function quiz(){
+  const pool = unlocked?ALLW:ALLW.filter(w=>w.p===7);
+  if(q.n>=8){const best=Math.max(store.get("best",0),q.score);store.set("best",best);
+    app.innerHTML=`<div class="lockbox panel quiz"><img src="img/jjinny.webp" alt="" width="96" height="96"><h2>참 잘했어요!</h2>
+    <p class="stars">${"★".repeat(q.score)}${"☆".repeat(8-q.score)}</p><p>8개 중 ${q.score}개 맞혔어요. 최고 기록 ${best}개</p>
+    <div class="row" style="justify-content:center"><button class="go" id="again">다시 하기</button><button data-go="home">처음으로</button></div></div>`;
+    document.getElementById("again").onclick=()=>{q={n:0,score:0,cur:null};quiz()};return}
+  const ans=pool[Math.floor(Math.random()*pool.length)];
+  const others=ALLW.filter(w=>w.k!==ans.k).sort(()=>Math.random()-.5).slice(0,2);
+  const opts=[ans,...others].sort(()=>Math.random()-.5);
+  q.cur=ans;
+  app.innerHTML=`<div class="panel quiz"><h2>듣고 골라요</h2><p class="demo">${q.n+1} / 8 · ${unlocked?"18개 낱말":"맛보기: 1일째 낱말만"}</p>
+   <button class="go" id="hear">▶ 다시 듣기</button>
+   <div class="opts">${opts.map(o=>`<button data-k="${esc(o.k)}">${esc(o.k)}</button>`).join("")}</div>
+   <p class="msg" id="qm" aria-live="polite"></p><p class="stars">${"★".repeat(q.score)}</p></div>`;
+  const hear=()=>play("w_"+WID[ans.k]);hear();
+  document.getElementById("hear").onclick=hear;
+  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-k]").forEach(x=>x.disabled=true);
+    const right=b.dataset.k===ans.k; b.classList.add(right?"ok":"no");
+    if(!right)document.querySelector(`[data-k="${CSS.escape(ans.k)}"]`).classList.add("ok");
+    if(right)q.score++;
+    document.getElementById("qm").textContent=right?`맞았어요! ${ans.k} = ${ans.e}`:`정답은 ${ans.k} (${ans.e})`;
+    q.n++;setTimeout(quiz,1300);
+  });
+}
+
+function route(){
+  stopAudio();
+  const h=(location.hash||"#home").slice(1);
+  const m=h.match(/^p(\d+)$/);
+  if(m){const n=+m[1];const d=DAYS.find(x=>x.p===n);const v=VOWELS.find(x=>x.p===n);
+    if(d)story(d);else if(v)sound(v);else if(n===27)review();else home();}
+  else if(h==="quiz"){q={n:0,score:0,cur:null};quiz()}
+  else if(h==="unlock"){app.innerHTML=lockView();bindLock(()=>{location.hash="home";route()})}
+  else home();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const t="#"+b.dataset.go;if(location.hash===t)route();else location.hash=t});
+document.getElementById("homeBtn").onclick=()=>{location.hash="home"};
+window.addEventListener("hashchange",route);
+route();
+let deferred=null;
+function showInstall(){
+  const el=document.getElementById("inst"); if(!el)return;
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(standalone){el.hidden=true;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(deferred){el.innerHTML='<b>휴대폰에 카피 한글 앱 설치하기</b><br><button class="go" id="instBtn" style="margin-top:8px">홈 화면에 추가</button>';el.hidden=false;
+    document.getElementById("instBtn").onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;el.hidden=true}}
+  else if(ios){el.innerHTML='<b>아이폰에 앱처럼 설치하기</b><br>Safari 아래쪽 공유 버튼 → "홈 화면에 추가"를 누르세요.';el.hidden=false}
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;showInstall()});
+window.addEventListener("hashchange",showInstall);showInstall();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
