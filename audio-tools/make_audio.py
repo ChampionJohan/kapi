@@ -16,7 +16,8 @@ for v in cfg["voices"]:
         w = wav[0, : int(tts.sample_rate * dur[0].item())]
         tmp = os.path.join(out_dir, "tmp.wav")
         sf.write(tmp, w, tts.sample_rate)
-        mp3 = os.path.join(out_dir, f"{line['id']}_{v}.mp3")
+        name = f"{line['id']}_{v}" if cfg.get("name_voice", True) else line["id"]
+        mp3 = os.path.join(out_dir, f"{name}.mp3")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp, "-af",
                         "apad=pad_dur=0.4,loudnorm=I=-16", "-ar", "44100", "-b:a", "96k", mp3], check=True)
         os.remove(tmp)
