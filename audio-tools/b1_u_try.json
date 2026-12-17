@@ -1,0 +1,13 @@
+{
+  "voices": ["F1"],
+  "speed": 0.85,
+  "name_voice": false,
+  "lines": [
+    {"id": "u_a", "text": "우!"},
+    {"id": "u_b", "text": "우~"},
+    {"id": "u_c", "text": "우우."},
+    {"id": "u_d", "text": "우, 우, 우."},
+    {"id": "u_e", "text": "우."},
+    {"id": "o_e", "text": "오."}
+  ]
+}
