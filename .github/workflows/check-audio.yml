@@ -1,0 +1,33 @@
+name: Check audio (what Whisper hears)
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Folder of mp3 files"
+        default: "audio/b1"
+      model:
+        description: "Whisper model size"
+        default: "medium"
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Whisper
+        run: |
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q openai-whisper
+      - name: Listen
+        run: python audio-tools/check_audio.py "${{ inputs.folder }}" "${{ inputs.model }}"
+      - name: Save to repo
+        run: |
+          git config user.name "kapi-audio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.folder }}"
+          git commit -m "Add Whisper check (${{ inputs.folder }})" || echo "nothing new"
+          git pull --rebase && git push

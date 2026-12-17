@@ -1,0 +1,13 @@
+{
+  "voices": ["F1"],
+  "speed": 0.9,
+  "name_voice": false,
+  "lines": [
+    {"id": "s_i", "text": "이."},
+    {"id": "s_a", "text": "아."},
+    {"id": "s_u", "text": "우."},
+    {"id": "s_eo", "text": "어."},
+    {"id": "s_o", "text": "오."},
+    {"id": "s_eu", "text": "으."}
+  ]
+}
