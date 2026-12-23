@@ -1,0 +1,15 @@
+{
+  "name": "카피 한글 · 노아의 큰 배",
+  "short_name": "카피 한글",
+  "description": "카피와 함께 읽는 성경 동화 한글 3권 「노아의 큰 배」",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf3e4",
+  "theme_color": "#e07b39",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
