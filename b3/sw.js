@@ -1,5 +1,5 @@
-const V = "kapi-b3-v1";
-const SHELL = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","img/bruno.webp","img/hugwing.webp","img/jjinny.webp","img/kapi.webp","img/philemon.webp","img/rami.webp","img/roco.webp"];
+const V = "kapi-b3-v2";
+const SHELL = ["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","img/bruno.webp","img/hugwing.webp","img/jjinny.webp","img/kapi.webp","img/philemon.webp","img/rami.webp","img/roco.webp","img/art4.webp","img/art5.webp","img/art8.webp","img/art11.webp","img/art14.webp","img/art17.webp","img/art20.webp","img/art24.webp"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
