@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카피 한글 · 아브람의 여행</title>
+<meta name="description" content="카피와 함께 읽는 성경 동화 한글 5권 「아브람의 여행」 앱. 이야기 듣기, 자음·모음 소리와 쓰기, 낱말 놀이.">
+<meta name="theme-color" content="#e07b39">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e4,#1f1712);--card:light-dark(#fffaf1,#2c221b);--ink:light-dark(#3b2a1f,#f6ead8);--soft:light-dark(#7a6252,#c9b39d);--acc:#e07b39;--sky:light-dark(#3f8fc9,#6fb3e6);--line:light-dark(#ead9c0,#45372c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;background:var(--card);box-shadow:0 0 0 1.5px var(--line) inset}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button.go{background:var(--acc);color:#fff;box-shadow:none;font-weight:700}
+a{color:var(--sky)}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--acc);color:#fff}
+header img{width:44px;height:44px;border-radius:50%;background:#fff3}
+header h1{font-size:24px;flex:1}
+header button{background:#fff2;color:#fff;box-shadow:none;min-height:40px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+.demo{font-size:13px;color:var(--soft);margin:0 0 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:20px}
+.hero img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px;display:block}
+.hero h2{font-size:34px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.day{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden;text-align:start;border-radius:18px}
+.ph{width:100%;aspect-ratio:3/2;border-radius:20px;background:linear-gradient(160deg,#d8eebf,#86c46f);display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:8px}.ph img{width:22%!important;aspect-ratio:1!important;object-fit:contain!important;border-radius:0!important}.day .ph{border-radius:0}
+.day img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.day span{padding:8px 12px 2px;font-family:Jua,sans-serif;font-size:19px}
+.day small{padding:0 12px 10px;color:var(--soft)}
+.day.lock img{filter:grayscale(.8) brightness(.8)}
+.day .done{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.panel{background:var(--card);border-radius:20px;padding:16px;margin:16px 0;box-shadow:0 0 0 1.5px var(--line) inset}
+.video{aspect-ratio:16/9;border-radius:16px;background:linear-gradient(160deg,#20314a,#3f8fc9);color:#fff;display:grid;place-items:center;text-align:center;padding:16px;font-size:14px}
+.video b{display:block;font-family:Jua,sans-serif;font-size:26px;font-weight:400}
+.lines p{margin:0;padding:10px 12px;border-radius:12px;cursor:pointer}
+.lines p:hover{background:light-dark(#f6e7d0,#3a2d24)}
+.lines p.on{background:var(--acc);color:#fff}
+.lines .en{display:block;font-size:14px;color:var(--soft)}
+.lines p.on .en{color:#fff}
+.hide-en .en{display:none}
+.vowel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.vowel svg{width:100%;max-width:260px;aspect-ratio:1;background:var(--card);border-radius:20px;box-shadow:0 0 0 1.5px var(--line) inset}
+.vowel .big{font-size:96px;color:var(--acc)}
+.build{background:var(--card);border-radius:20px;padding:16px;text-align:center;box-shadow:0 0 0 1.5px var(--line) inset}.build .big{font-size:56px}.build button{font-family:Jua,sans-serif;font-size:24px;min-width:52px}
+.st{fill:none;stroke:var(--acc);stroke-width:11;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.draw .st{animation:dr .9s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.num{font:700 9px "Noto Sans KR";fill:#fff}
+.dot{fill:var(--sky)}
+.guide{fill:none;stroke:var(--line);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.words button{display:flex;flex-direction:column;align-items:center;padding:14px 6px;border-radius:18px}
+.words b{font-family:Jua,sans-serif;font-size:28px;font-weight:400}
+.words small{color:var(--soft);font-size:13px}
+.k1{color:var(--acc)}
+.together{background:light-dark(#e7f1fa,#1d2c3a);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.together img{width:52px;height:52px;flex:none}
+.lockbox{text-align:center;max-width:420px;margin:24px auto}
+.lockbox input{width:100%;font-size:20px;text-align:center;letter-spacing:.06em;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin:12px 0}
+.msg{min-height:1.6em;color:var(--acc);font-weight:700}
+.quiz .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.quiz .opts button{font-family:Jua,sans-serif;font-size:26px;padding:16px 4px}
+.ok{background:#4caf50!important;color:#fff}.no{background:#d9534f!important;color:#fff}
+.stars{font-size:22px;color:var(--acc)}
+.cast{display:flex;gap:6px;flex-wrap:wrap}.cast img{width:40px;height:40px}
+.video.yt{padding:0;background:#000;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.install{background:light-dark(#fff1df,#33261c);border-radius:18px;padding:12px 16px;margin:16px 0;font-size:15px}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--soft)}
+nav.bot{display:flex;gap:8px;justify-content:space-between;margin-top:20px}
+@media(min-width:700px){.hero{grid-template-columns:1.2fr 1fr;align-items:center}}
+@media(prefers-reduced-motion:reduce){.draw .st{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header>
+  <img src="img/kapi.webp" alt="카피">
+  <h1>카피 한글</h1>
+  <button id="homeBtn" type="button">처음으로</button>
+</header>
+<main id="app"><p>불러오는 중…</p></main>
+<footer>이 앱의 낭독은 AI 음성(Supertonic 3)으로 만들었어요 · Narrated with an AI voice.<br>성경: 개역한글 · KJV. © 카피와 친구들 (Kapi &amp; Friends)</footer>
+<script>
+{
+const CODE_HASH = "777c77c6dce9e3836ce6f0924121cf04e3fb9fa6b8b79e001bee33a3b3d05457";
+const AUD = "../audio/b5/";
+/* 유튜브 영상 ID (일부 공개). 비어 있으면 "영상 준비 중"으로 보여요. */
+const VIDEOS = {p04:"",p05:"",p07:"",p08:"",p10:"",p11:"",p13:"",p14:"",p16:"",p17:"",p19:"",p20:"",p23:"",p24:"",p27:""};
+const WID = {"꼬리": "kkori", "까치": "kkachi", "토끼": "tokki", "또": "tto", "머리띠": "meoritti", "메뚜기": "mettugi", "아빠": "appa", "오빠": "oppa", "뽀뽀": "ppoppo", "아저씨": "ajeossi", "가짜": "gajja", "찌개": "jjigae", "개": "gae", "노래": "norae", "게": "ge", "꼬마": "kkoma", "뿌리": "ppuri", "씨": "ssi"};
+const DAYS = [{"p": 4, "t": "이야기 속으로", "en": "Into the Story", "free": true, "img": "art4", "cast": ["kapi", "philemon", "rami", "jjinny", "hugwing", "bruno", "roco"], "tip": "책을 펼치고 “아브람의 여행으로 가 보자!” 하고 같이 외쳐 보세요.", "lines": [["카피와 친구들이 다시 커다란 성경책을 펼쳤어요.", "Kapi and friends opened the big Bible again."], ["이번에는 따각따각, 낙타 발소리가 들렸어요.", "This time, they heard clip-clop, the sound of camel feet."], ["로코가 말했어요. “아브람의 여행으로 가 보자!”", "Roco said, “Let's go on Abram's journey!”"]]}, {"p": 5, "t": "이야기 1 · 하나님의 부르심", "en": "Story 1 · God Calls", "free": true, "img": "art5", "v": 7, "cast": ["kapi", "rami"], "tip": "처음 가 보는 곳에 갔던 일을 이야기하며, 그때 누가 함께 있었는지 말해 보세요.", "lines": [["하란이라는 곳에 아브람이 살았어요.", "A man named Abram lived in a place called Haran."], ["어느 날, 하나님이 아브람을 부르셨어요.", "One day, God called Abram."], ["“고향을 떠나 내가 보여 줄 땅으로 가거라.”", "“Leave your home and go to the land I will show you.”"], ["아브람은 그 땅이 어디인지 몰랐어요.", "Abram did not know where that land was."], ["카피가 물었어요. “어디로 가는지 모르면 무섭지 않을까?”", "Kapi asked, “Isn't it scary not to know where you are going?”"], ["라미가 말했어요. “하나님이 함께 가시니까 괜찮아!”", "Rami said, “It's okay, because God goes with him!”"]], "ref": "창세기 12:1"}, {"p": 8, "t": "이야기 2 · 복을 주는 약속", "en": "Story 2 · A Promise", "img": "art8", "v": 10, "cast": ["jjinny", "hugwing"], "tip": "우리 가족이 다른 사람에게 복이 될 수 있는 일을 하나 정해 보세요.", "lines": [["하나님이 약속하셨어요. “내가 너에게 복을 줄게.”", "God promised, “I will bless you.”"], ["“너를 큰 나라로 만들고, 네 이름을 크게 할게.”", "“I will make you a great nation and make your name great.”"], ["“너로 말미암아 세상 모든 가족이 복을 받을 거야.”", "“Through you, all the families of the earth will be blessed.”"], ["찌니가 손뼉을 쳤어요. “바벨 사람들은 스스로 이름을 내려고 했는데!”", "Jjinny clapped. “The people of Babel tried to make a name for themselves!”"], ["허그윙이 웃었어요. “이번에는 하나님이 이름을 크게 해 주셔!”", "Hugwing smiled. “This time, God makes the name great!”"]], "ref": "창세기 12:2-3"}, {"p": 11, "t": "이야기 3 · 길을 떠나요", "en": "Story 3 · Setting Out", "img": "art11", "v": 13, "cast": ["bruno", "roco"], "tip": "가방에 꼭 챙길 물건을 하나씩 말해 보며 여행 놀이를 해 보세요.", "lines": [["아브람은 하나님 말씀대로 길을 떠났어요.", "Abram set out, just as God told him."], ["그때 아브람은 일흔다섯 살이었어요.", "Abram was seventy-five years old then."], ["아내 사래와 조카 롯도 함께 갔어요.", "His wife Sarai and his nephew Lot went with him."], ["양과 소와 낙타도 뚜벅뚜벅 따라갔어요.", "Sheep, cows and camels plodded along, too."], ["브루노가 짐을 들어 주었어요. “끙차, 끙차!”", "Bruno helped carry the bags. “Heave-ho, heave-ho!”"]], "ref": "창세기 12:4-5"}, {"p": 14, "t": "이야기 4 · 가나안 땅", "en": "Story 4 · Canaan", "img": "art14", "v": 16, "cast": ["hugwing", "kapi"], "tip": "오늘 하루 하나님이 지켜 주신 일을 하나씩 말해 보세요.", "lines": [["오랫동안 걸어서 가나안 땅에 도착했어요.", "After a long walk, they came to the land of Canaan."], ["커다란 상수리나무 아래에서 쉬었어요.", "They rested under a big oak tree."], ["허그윙이 등불을 켜고 말했어요.", "Hugwing lit the lamp and said,"], ["“하나님이 길을 하나하나 보여 주셨어.”", "“God showed the way, step by step.”"], ["친구들은 나무 그늘에서 땀을 닦았어요.", "The friends wiped their sweat in the shade of the tree."]], "ref": "창세기 12:5-6"}, {"p": 17, "t": "이야기 5 · 돌 제단", "en": "Story 5 · An Altar", "img": "art17", "v": 19, "cast": ["jjinny", "philemon"], "tip": "작은 돌이나 블록을 하나씩 쌓으며 감사한 일을 말해 보세요.", "lines": [["하나님이 아브람에게 나타나셨어요.", "God appeared to Abram."], ["“이 땅을 네 자손에게 줄게.”", "“I will give this land to your children's children.”"], ["아브람은 돌을 쌓아 제단을 만들었어요.", "Abram piled up stones and made an altar."], ["그리고 하나님께 예배했어요.", "Then he worshiped God."], ["찌니도 작은 돌을 하나 올렸어요. “하나님, 고마워요!”", "Jjinny put a little stone on it, too. “Thank You, God!”"]], "ref": "창세기 12:7"}, {"p": 20, "t": "이야기 6 · 장막을 치고", "en": "Story 6 · Tents", "img": "art20", "v": 23, "cast": ["kapi", "roco"], "tip": "집, 차, 학교처럼 우리가 기도할 수 있는 곳을 다 말해 보세요.", "lines": [["아브람은 벧엘 근처 산으로 옮겨 갔어요.", "Abram moved to a hill near Bethel."], ["그곳에 장막을 치고 또 제단을 쌓았어요.", "He set up his tent there and built another altar."], ["아브람은 가는 곳마다 하나님을 불렀어요.", "Wherever Abram went, he called on the Lord."], ["카피가 말했어요. “우리도 어디서나 기도할 수 있어!”", "Kapi said, “We can pray anywhere, too!”"], ["아브람은 남쪽으로 계속 여행했어요.", "Abram kept traveling south."], ["짐을 싸고, 또 걷고, 또 장막을 쳤어요.", "They packed up, walked again, and set up the tents again."], ["로코가 웃었어요. “하나님과 함께면 어디든 좋아!”", "Roco smiled. “Anywhere is good with God!”"]], "ref": "창세기 12:8-9"}, {"p": 24, "t": "이야기 7 · 믿고 따라가요", "en": "Story 7 · Follow God", "img": "art24", "cast": ["philemon", "hugwing"], "tip": "오늘 하나님 말씀대로 한 일을 하나씩 이야기하며 기도해 보세요.", "lines": [["친구들은 멀리 걸어가는 아브람을 바라보았어요.", "The friends watched Abram walking far away."], ["필레몬이 말했어요. “믿음은 하나님을 따라가는 거야.”", "Philemon said, “Faith means following God.”"], ["친구들이 손을 모았어요. “하나님, 우리도 따라갈게요!”", "The friends folded their hands. “God, we will follow You, too!”"], ["“하나님 말씀을 잘 들을래요.”", "“We will listen well to Your words.”"], ["친구들은 다시 책 밖으로 나왔어요.", "The friends came back out of the book."], ["허그윙이 말했어요. “다음에는 별처럼 많은 가족으로 가 보자!”", "Hugwing said, “Next, let's go see a family as many as the stars!”"]], "ref": "창세기 12:1-9"}];
+const VOWELS = [{"p": 7, "v": "ㄲ", "n": "쌍기역", "s": "까", "r": "kk", "free": true, "how": "ㄱ을 두 번 나란히 써요.", "howK": "① ㄱ, ② ㄱ 한 번 더.", "howE": "1: ㄱ. 2: ㄱ again.", "paths": [{"d": "M8 24 L42 24 L42 86", "l": 96}, {"d": "M56 24 L92 24 L92 86", "l": 98}], "dots": [[8, 24], [56, 24]], "w": [["꼬리", "kko-ri", "tail", [0]], ["까치", "kka-chi", "magpie", [0]], ["토끼", "to-kki", "rabbit", [1]]]}, {"p": 10, "v": "ㄸ", "n": "쌍디귿", "s": "따", "r": "tt", "how": "ㄷ을 두 번 나란히 써요.", "howK": "①② ㄷ, ③④ ㄷ 한 번 더.", "howE": "1, 2: ㄷ. 3, 4: ㄷ again.", "paths": [{"d": "M6 16 L40 16", "l": 34}, {"d": "M6 16 L6 84 L42 84", "l": 104}, {"d": "M56 16 L90 16", "l": 34}, {"d": "M56 16 L56 84 L92 84", "l": 104}], "dots": [[6, 16], [6, 16], [56, 16], [56, 16]], "w": [["또", "tto", "again", [0]], ["머리띠", "meo-ri-tti", "headband", [2]], ["메뚜기", "me-ttu-gi", "grasshopper", [1]]]}, {"p": 13, "v": "ㅃ", "n": "쌍비읍", "s": "빠", "r": "pp", "how": "ㅂ을 두 번 나란히 써요.", "howK": "①~④ ㅂ, ⑤~⑧ ㅂ 한 번 더.", "howE": "1-4: ㅂ. 5-8: ㅂ again.", "paths": [{"d": "M4 14 L4 86", "l": 72}, {"d": "M36 14 L36 86", "l": 72}, {"d": "M4 48 L36 48", "l": 32}, {"d": "M4 86 L36 86", "l": 32}, {"d": "M64 14 L64 86", "l": 72}, {"d": "M96 14 L96 86", "l": 72}, {"d": "M64 48 L96 48", "l": 32}, {"d": "M64 86 L96 86", "l": 32}], "dots": [[4, 14], [36, 14], [4, 48], [4, 86], [64, 14], [96, 14], [64, 48], [64, 86]], "w": [["아빠", "a-ppa", "dad", [1]], ["오빠", "o-ppa", "big brother", [1]], ["뽀뽀", "ppo-ppo", "kiss", [0]]]}, {"p": 16, "v": "ㅆ", "n": "쌍시옷 · 쌍지읒", "s": "싸 짜", "r": "ss jj", "how": "ㅅ을 두 번 쓰면 ㅆ, ㅈ을 두 번 쓰면 ㅉ이에요.", "howK": "①② ㅅ, ③④ ㅅ 한 번 더.", "howE": "1, 2: ㅅ. 3, 4: ㅅ again.", "paths": [{"d": "M26 14 L6 86", "l": 75}, {"d": "M22 46 L40 86", "l": 44}, {"d": "M78 14 L58 86", "l": 75}, {"d": "M74 46 L94 86", "l": 45}], "dots": [[26, 14], [22, 46], [78, 14], [74, 46]], "w": [["아저씨", "a-jeo-ssi", "mister", [2]], ["가짜", "ga-jja", "fake", [1]], ["찌개", "jji-gae", "stew", [0]]]}, {"p": 19, "v": "ㅐ", "n": "ㅐ ㅔ", "s": "애 에", "r": "ae e", "vowels": true, "how": "ㅏ 옆에 ㅣ를 쓰면 ㅐ, ㅓ 옆에 ㅣ를 쓰면 ㅔ예요.", "howK": "ㅐ: ① 세로, ② 짧게, ③ 세로.", "howE": "ㅐ: 1: down. 2: short. 3: down.", "paths": [{"d": "M34 8 L34 92", "l": 84}, {"d": "M34 48 L60 48", "l": 26}, {"d": "M66 8 L66 92", "l": 84}], "dots": [[34, 8], [34, 48], [66, 8]], "w": [["개", "gae", "dog", [0]], ["노래", "no-rae", "song", [1]], ["게", "ge", "crab", [0]]]}, {"p": 23, "v": "까따빠", "n": "", "s": "", "r": "kka tta ppa ssa jja", "build": true, "how": "된소리에 모음을 붙이면 글자가 돼요. ㄲ+ㅏ=까", "paths": [], "w": [["꼬마", "kko-ma", "little kid", [0]], ["뿌리", "ppu-ri", "root", [0]], ["씨", "ssi", "seed", [0]]]}];
+const ALLW = VOWELS.flatMap(x=>x.w.map(w=>({k:w[0],r:w[1],e:w[2],p:x.p})));
+const HAS_ART = false;
+const art = d => HAS_ART ? `<img src="img/${d.img}.webp" alt="${esc(d.t)} 그림" loading="lazy">` : `<div class="ph">${d.cast.slice(0,4).map(c=>`<img src="img/${c}.webp" alt="">`).join("")}</div>`;
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem("kapi.b5."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("kapi.b5."+k,JSON.stringify(v))}catch(e){}}};
+let unlocked = store.get("ok",false)===CODE_HASH;
+let showEn = store.get("en",true);
+const done = new Set(store.get("done",[]));
+const markDone = p => {done.add(p);store.set("done",[...done])};
+
+/* AI 음성(mp3) 재생 */
+const pad = n => String(n).padStart(2,"0");
+const player = new Audio(); player.preload = "auto";
+let playToken = 0;
+function stopAudio(){playToken++;try{player.pause()}catch(e){}}
+function playIds(ids,onstep,onend){
+  const token=++playToken; let i=0;
+  const next=()=>{
+    if(token!==playToken)return;
+    if(i>=ids.length){onend&&onend();return}
+    const k=i++; onstep&&onstep(k);
+    player.onended=()=>setTimeout(next,350);
+    player.onerror=()=>setTimeout(next,350);
+    player.src=AUD+ids[k]+".mp3";
+    const pr=player.play(); if(pr&&pr.catch)pr.catch(()=>{if(token===playToken){onend&&onend()}});
+  };
+  next();
+}
+const play = (id,onend) => playIds([id],null,onend);
+function videoBox(key,label){
+  const id=VIDEOS[key];
+  if(id) return `<div class="video yt"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1" title="${esc(label)} 영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+  return `<div class="video"><div><b>▶ ${esc(label)} 영상</b>영상은 곧 열려요. 지금은 아래에서 AI 낭독을 들어 보세요.</div></div>`;
+}
+async function sha256(t){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+function lockView(target){
+  return `<div class="lockbox panel">
+    <img src="img/kapi.webp" alt="" width="96" height="96">
+    <h2>책 번호를 넣어 주세요</h2>
+    <p>책 맨 앞 속표지에 있는 번호를 한 번만 넣으면 5권 전체가 열려요.</p>
+    <form id="codeForm"><label for="code" class="demo">책 번호</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" placeholder="KAPI-B5-0000" inputmode="text">
+    <button class="go" type="submit">열기</button></form>
+    <p class="msg" id="msg" aria-live="polite"></p>
+    <p class="demo">시작 이야기, 이야기 1, 글자 ㄲ은 번호 없이 볼 수 있어요.</p>
+  </div>`;
+}
+function bindLock(after){
+  const f=document.getElementById("codeForm");if(!f)return;
+  f.addEventListener("submit",async e=>{e.preventDefault();
+    const msg=document.getElementById("msg");
+    let v=document.getElementById("code").value.toUpperCase().replace(/[\s\u2010-\u2015_]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+    if(/^KAPI-?B5-?[A-Z0-9]{4}$/.test(v)) v=v.replace(/^KAPI-?B5-?/,"KAPI-B5-");
+    else if(/^[A-Z0-9]{4}$/.test(v)) v="KAPI-B5-"+v;
+    try{
+      if(await sha256(v)===CODE_HASH){unlocked=true;store.set("ok",CODE_HASH);after()}
+      else msg.textContent="번호가 맞지 않아요. 책 맨 앞 번호를 다시 확인해 주세요.";
+    }catch(err){msg.textContent="이 브라우저에서는 번호 확인이 안 돼요. 다른 브라우저로 열어 주세요."}
+  });
+}
+const canOpen = item => unlocked || item.free;
+
+function home(){
+  const next = DAYS.find(d=>!done.has(d.p))||DAYS[0];
+  app.innerHTML = `
+  <div class="install" id="inst" hidden></div>
+  <section class="hero">
+    ${art(next)}
+    <div>
+      <h2>아브람의 여행</h2>
+      <p>카피와 친구들과 아브람의 여행 이야기를 듣고, 된소리 5개(ㄲ ㄸ ㅃ ㅆ ㅉ)와 모음 2개(ㅐ ㅔ)를 배워요.</p>
+      <div class="row"><button class="go" data-go="p${next.p}">${done.size?"이어 듣기":"시작하기"}: ${esc(next.t)}</button>
+      <button data-go="quiz">낱말 놀이</button></div>
+      <p class="demo">${unlocked?"5권이 모두 열렸어요.":"시작 이야기와 이야기 1은 맛보기로 열려 있어요."} · 들은 이야기 ${done.size}/8</p>
+    </div>
+  </section>
+  <h3>이야기</h3>
+  <div class="days">${DAYS.map(d=>`<button class="day ${canOpen(d)?"":"lock"}" data-go="p${d.p}">
+    ${art(d)}<span>${esc(d.t)}</span>
+    <small>${done.has(d.p)?'<b class="done">들었어요 ✓</b>':canOpen(d)?"책 "+d.p+"쪽":"🔒 책 번호 필요"}</small></button>`).join("")}</div>
+  <h3 style="margin-top:20px">자음 소리와 쓰기</h3>
+  <div class="words">${VOWELS.map(x=>`<button data-go="p${x.p}"><b>${x.build?"까따빠":x.v}</b><small>${x.build?"글자 만들기":x.s+" ["+x.r+"]"} · ${x.p}쪽${canOpen(x)?"":" 🔒"}</small></button>`).join("")}</div>
+  <div class="row" style="margin-top:16px"><button data-go="p27">모두 듣기 (27쪽)</button>${unlocked?"":'<button data-go="unlock">책 번호 넣기</button>'}</div>`;
+}
+
+function story(d){
+  if(!canOpen(d)){app.innerHTML=lockView();bindLock(()=>route());return}
+  const i=DAYS.indexOf(d), prev=DAYS[i-1], nx=DAYS[i+1];
+  const vow = VOWELS.find(x=>x.p===d.v);
+  app.innerHTML = `
+  <h2>${esc(d.t)}</h2><p class="demo">${esc(d.en)} · 책 ${d.p}쪽${d.ref?" · "+esc(d.ref):""}</p>
+  ${videoBox("p"+pad(d.p),d.t)}
+  <div class="panel">
+    <div class="row"><button class="go" id="playAll">▶ 전체 듣기</button><button id="stop">멈춤</button>
+    <button id="enBtn" aria-pressed="${showEn}">영어 ${showEn?"끄기":"켜기"}</button></div>
+    <div class="lines ${showEn?"":"hide-en"}" id="lines">${d.lines.map((l,j)=>`<p data-i="${j}">${esc(l[0])}<span class="en">${esc(l[1])}</span></p>`).join("")}</div>
+    <p class="demo">문장을 누르면 그 문장만 읽어요.</p>
+  </div>
+  <div class="together"><img src="img/bruno.webp" alt=""><div><b>아빠·엄마와 함께</b><br>${esc(d.tip)}</div></div>
+  <div class="cast" style="margin-top:12px" aria-label="나오는 친구들">${d.cast.map(c=>`<img src="img/${c}.webp" alt="${c}">`).join("")}</div>
+  <nav class="bot">${prev?`<button data-go="p${prev.p}">← ${esc(prev.t)}</button>`:"<span></span>"}
+  ${vow?`<button class="go" data-go="p${vow.p}">${vow.build?"글자 만들기":"오늘의 글자 "+vow.v} →</button>`:nx?`<button class="go" data-go="p${nx.p}">${esc(nx.t)} →</button>`:`<button class="go" data-go="p27">모두 듣기 →</button>`}</nav>`;
+  const ps=[...document.querySelectorAll("#lines p")];
+  const on=j=>ps.forEach((p,k)=>p.classList.toggle("on",k===j));
+  const ids=d.lines.map((l,j)=>`p${pad(d.p)}_${j+1}`);
+  document.getElementById("playAll").onclick=()=>playIds(ids,j=>{on(j);ps[j].scrollIntoView({block:"nearest",behavior:"smooth"})},()=>{on(-1);markDone(d.p)});
+  document.getElementById("stop").onclick=()=>{stopAudio();on(-1)};
+  document.getElementById("enBtn").onclick=()=>{stopAudio();showEn=!showEn;store.set("en",showEn);story(d)};
+  ps.forEach((p,j)=>p.onclick=()=>{on(j);play(ids[j],()=>on(-1))});
+}
+
+function strokeSvg(x){
+  const pts=x.dots||x.paths.map(p=>{const m=p.d.match(/M(\d+) (\d+)/);return[+m[1],+m[2]]});
+  return `<svg viewBox="0 0 100 100" id="svg" role="img" aria-label="${x.v} 쓰는 순서">
+  ${x.paths.map(p=>`<path class="guide" d="${p.d}"/>`).join("")}
+  ${x.paths.map((p,i)=>`<path class="st" d="${p.d}" style="--l:${p.l+2};animation-delay:${i*1}s"/>`).join("")}
+  ${pts.map((q,i)=>`<circle class="dot" cx="${q[0]}" cy="${q[1]}" r="6"/><text class="num" x="${q[0]}" y="${q[1]+3}" text-anchor="middle">${i+1}</text>`).join("")}
+  </svg>`;
+}
+function buildBox(){
+  return `<div class="build"><div class="big">ㄲ + ㅏ</div><div class="big" style="color:var(--acc)">= 까</div>
+  <div class="row" style="justify-content:center;margin-top:8px">${["까","따","빠","싸","짜"].map((c,i)=>`<button data-syl="${i}">${c}</button>`).join("")}</div></div>`;
+}
+function wordHtml(w){
+  const ch=[...w[0]];
+  return `<b>${ch.map((c,i)=>w[3].includes(i)?`<span class="k1">${c}</span>`:c).join("")}</b><small>${w[1]} · ${w[2]}</small>`;
+}
+function sound(x){
+  if(!canOpen(x)){app.innerHTML=lockView();bindLock(()=>route());return}
+  const d=DAYS.find(z=>z.v===x.p), nx=DAYS[DAYS.indexOf(d)+1];
+  app.innerHTML = `
+  <h2>${x.build?"글자 만들기 · 까따빠싸짜":"오늘의 글자 · "+x.v}</h2><p class="demo">${x.build?"Building Syllables":"Writing Practice · "+x.r} · 책 ${x.p}쪽</p>
+  ${videoBox("p"+pad(x.p),x.build?"글자 만들기":"글자 "+x.v)}
+  <div class="vowel"><div>${x.build?buildBox():strokeSvg(x)}</div>
+   <div><div class="big" ${x.build?'style="font-size:44px"':""}>${x.build?"까따빠싸짜":x.v+" "}<span style="color:var(--ink)">${x.build?"":x.s}</span></div><p>${x.build?"":"["+x.r+"] "+esc(x.n)+" · "}${esc(x.how)}</p>
+   <div class="row"><button class="go" id="snd">▶ 소리 듣기</button>${x.build?"":`<button id="drw">▶ 획순 듣기</button>`}</div></div></div>
+  <div class="panel"><h3>낱말 읽기</h3><p class="demo">누르면 소리가 나요. ${x.build?"주황색 글자를 하나씩 읽어 보세요.":"주황색 글자에 "+x.v+"이(가) 들어 있어요."}</p>
+   <div class="words">${x.w.map((w,i)=>`<button data-w="${i}">${wordHtml(w)}</button>`).join("")}</div></div>
+  <nav class="bot"><button data-go="p${d.p}">← ${esc(d.t)}</button>${nx?`<button class="go" data-go="p${nx.p}">${esc(nx.t)} →</button>`:""}</nav>`;
+  const svg=document.getElementById("svg");
+  const draw=()=>{if(!svg)return;svg.classList.remove("draw");void svg.getBoundingClientRect();svg.classList.add("draw")};
+  draw();
+  const P="p"+pad(x.p);
+  const db=document.getElementById("drw"); if(db) db.onclick=()=>{draw();play(P+"_stroke")};
+  document.querySelectorAll("[data-syl]").forEach(b=>b.onclick=()=>play("s_"+["kka","tta","ppa","ssa","jja"][+b.dataset.syl]));
+  document.getElementById("snd").onclick=()=>playIds([P+"_intro",P+"_sound"]);
+  document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>play("w_"+WID[x.w[+b.dataset.w][0]]));
+}
+
+function review(){
+  if(!unlocked){app.innerHTML=lockView();bindLock(()=>route());return}
+  app.innerHTML = `<h2>모두 듣기</h2><p class="demo">Review · 책 27쪽</p>
+  ${videoBox("p27","모두 듣기")}
+  <div class="row" style="margin:12px 0"><button class="go" id="all27">▶ 전체 듣기</button></div>
+  <div class="words">${VOWELS.filter(x=>!x.build).map(x=>`<button data-s="p${pad(x.p)}_sound"><b>${x.v}</b><small>${x.s} [${x.r}]</small></button>`).join("")}</div>
+  <div class="panel"><h3>외워요 · Memory Verse</h3><p class="big" style="font-size:24px">내가 너를 큰 나라로 만들고 너에게 복을 줄게. 너는 복이 될 거야.</p>
+  <p class="demo">I will make of you a great nation, blessing you and making your name great; and you will be a blessing. · 창세기 12:2 (쉽게 풀어 쓴 말씀 · BBE) (개역한글 · KJV)</p>
+  <button class="go" id="verse">▶ 구절 듣기</button></div>
+  <div class="row"><button class="go" data-go="quiz">낱말 놀이 하러 가기</button></div>`;
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>play(b.dataset.s));
+  document.getElementById("verse").onclick=()=>play("p27_2");
+  document.getElementById("all27").onclick=()=>playIds(["p27_1","p27_2","p27_3"]);
+}
+
+let q={n:0,score:0,cur:null};
+function quiz(){
+  const pool = unlocked?ALLW:ALLW.filter(w=>w.p===7);
+  if(q.n>=8){const best=Math.max(store.get("best",0),q.score);store.set("best",best);
+    app.innerHTML=`<div class="lockbox panel quiz"><img src="img/jjinny.webp" alt="" width="96" height="96"><h2>참 잘했어요!</h2>
+    <p class="stars">${"★".repeat(q.score)}${"☆".repeat(8-q.score)}</p><p>8개 중 ${q.score}개 맞혔어요. 최고 기록 ${best}개</p>
+    <div class="row" style="justify-content:center"><button class="go" id="again">다시 하기</button><button data-go="home">처음으로</button></div></div>`;
+    document.getElementById("again").onclick=()=>{q={n:0,score:0,cur:null};quiz()};return}
+  const ans=pool[Math.floor(Math.random()*pool.length)];
+  const others=ALLW.filter(w=>w.k!==ans.k).sort(()=>Math.random()-.5).slice(0,2);
+  const opts=[ans,...others].sort(()=>Math.random()-.5);
+  q.cur=ans;
+  app.innerHTML=`<div class="panel quiz"><h2>듣고 골라요</h2><p class="demo">${q.n+1} / 8 · ${unlocked?"18개 낱말":"맛보기: ㄲ 낱말만"}</p>
+   <button class="go" id="hear">▶ 다시 듣기</button>
+   <div class="opts">${opts.map(o=>`<button data-k="${esc(o.k)}">${esc(o.k)}</button>`).join("")}</div>
+   <p class="msg" id="qm" aria-live="polite"></p><p class="stars">${"★".repeat(q.score)}</p></div>`;
+  const hear=()=>play("w_"+WID[ans.k]);hear();
+  document.getElementById("hear").onclick=hear;
+  document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-k]").forEach(x=>x.disabled=true);
+    const right=b.dataset.k===ans.k; b.classList.add(right?"ok":"no");
+    if(!right)document.querySelector(`[data-k="${CSS.escape(ans.k)}"]`).classList.add("ok");
+    if(right)q.score++;
+    document.getElementById("qm").textContent=right?`맞았어요! ${ans.k} = ${ans.e}`:`정답은 ${ans.k} (${ans.e})`;
+    q.n++;setTimeout(quiz,1300);
+  });
+}
+
+function route(){
+  stopAudio();
+  const h=(location.hash||"#home").slice(1);
+  const m=h.match(/^p(\d+)$/);
+  if(m){const n=+m[1];const d=DAYS.find(x=>x.p===n);const v=VOWELS.find(x=>x.p===n);
+    if(d)story(d);else if(v)sound(v);else if(n===27)review();else home();}
+  else if(h==="quiz"){q={n:0,score:0,cur:null};quiz()}
+  else if(h==="unlock"){app.innerHTML=lockView();bindLock(()=>{location.hash="home";route()})}
+  else home();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const t="#"+b.dataset.go;if(location.hash===t)route();else location.hash=t});
+document.getElementById("homeBtn").onclick=()=>{location.hash="home"};
+window.addEventListener("hashchange",route);
+route();
+let deferred=null;
+function showInstall(){
+  const el=document.getElementById("inst"); if(!el)return;
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(standalone){el.hidden=true;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(deferred){el.innerHTML='<b>휴대폰에 카피 한글 앱 설치하기</b><br><button class="go" id="instBtn" style="margin-top:8px">홈 화면에 추가</button>';el.hidden=false;
+    document.getElementById("instBtn").onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;el.hidden=true}}
+  else if(ios){el.innerHTML='<b>아이폰에 앱처럼 설치하기</b><br>Safari 아래쪽 공유 버튼 → "홈 화면에 추가"를 누르세요.';el.hidden=false}
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;showInstall()});
+window.addEventListener("hashchange",showInstall);showInstall();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
