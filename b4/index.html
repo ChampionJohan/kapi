@@ -113,18 +113,22 @@ const done = new Set(store.get("done",[]));
 const markDone = p => {done.add(p);store.set("done",[...done])};
 
 /* AI 음성(mp3) 재생 */
+/* 소리 듣기: 천천히 3번씩, 1초 쉬고 */
+const RPT = {"p07": 2, "p10": 2, "p13": 2, "p16": 2, "p19": 4};
+const SYL = ["cha","ka","ta","pa","pyo"];
 const pad = n => String(n).padStart(2,"0");
 const player = new Audio(); player.preload = "auto";
 let playToken = 0;
 function stopAudio(){playToken++;try{player.pause()}catch(e){}}
-function playIds(ids,onstep,onend){
+function playIds(ids,onstep,onend,gap){
+  gap=gap||350;
   const token=++playToken; let i=0;
   const next=()=>{
     if(token!==playToken)return;
     if(i>=ids.length){onend&&onend();return}
     const k=i++; onstep&&onstep(k);
-    player.onended=()=>setTimeout(next,350);
-    player.onerror=()=>setTimeout(next,350);
+    player.onended=()=>setTimeout(next,gap);
+    player.onerror=()=>setTimeout(next,gap);
     player.src=AUD+ids[k]+".mp3";
     const pr=player.play(); if(pr&&pr.catch)pr.catch(()=>{if(token===playToken){onend&&onend()}});
   };
@@ -251,7 +255,7 @@ function sound(x){
   const P="p"+pad(x.p);
   const db=document.getElementById("drw"); if(db) db.onclick=()=>{draw();play(P+"_stroke")};
   document.querySelectorAll("[data-syl]").forEach(b=>b.onclick=()=>play("s_"+["cha","ka","ta","pa","pyo"][+b.dataset.syl]));
-  document.getElementById("snd").onclick=()=>playIds([P+"_intro",P+"_sound"]);
+  document.getElementById("snd").onclick=()=>{const n=RPT[P];const ids=[P+"_intro"];if(n){for(let i=1;i<=n;i++)ids.push(P+"_r"+i,P+"_r"+i,P+"_r"+i)}else if(SYL.length){SYL.forEach(t=>ids.push("s_"+t))}else{ids.push(P+"_sound")}playIds(ids,null,null,1000)};
   document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>play("w_"+WID[x.w[+b.dataset.w][0]]));
 }
 
